@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfólio acadêmico de Design Gráfico de Lucas Gabriel Caglioni Bennertz.">
+  <title>Lucas Bennertz — Portfólio de Design</title>
+  <style>
+    :root {
+      --ink: #17211f;
+      --paper: #f5f4ef;
+      --card: #fffdf8;
+      --muted: #66726d;
+      --line: #dce1da;
+      --lime: #d5ef76;
+      --orange: #f26a21;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); line-height: 1.6; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(245, 244, 239, .92); border-bottom: 1px solid rgba(220, 225, 218, .8);
+      backdrop-filter: blur(14px);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; font-weight: 800; font-size: 1.15rem; letter-spacing: -.04em; }
+    .brand span { color: var(--orange); }
+    nav { display: flex; gap: 22px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: .9rem; }
+
+    .hero {
+      min-height: 690px; display: grid; align-items: center; overflow: hidden;
+      position: relative; padding: 90px 0 110px;
+    }
+    .hero:before {
+      content: ""; position: absolute; width: 520px; height: 520px;
+      border-radius: 50%; background: var(--lime); right: -170px; top: 60px; opacity: .8;
+    }
+    .hero:after {
+      content: "DESIGN"; position: absolute; right: -32px; bottom: 20px;
+      color: rgba(23,33,31,.06); font-size: clamp(5rem,17vw,13rem);
+      font-weight: 900; letter-spacing: -.1em; line-height: .8;
+    }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 70px; }
+    .eyebrow { margin: 0 0 22px; color: var(--orange); font-size: .75rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { max-width: 760px; margin: 0 0 30px; font-size: clamp(3.5rem,8vw,7.7rem); line-height: .86; letter-spacing: -.09em; }
+    h1 em { font-family: var(--serif); font-weight: 400; letter-spacing: -.08em; }
+    .intro { max-width: 520px; color: var(--muted); font-size: 1.08rem; }
+    .hero-note { max-width: 300px; margin-top: 40px; padding-left: 22px; border-left: 2px solid var(--ink); font-size: .9rem; }
+    .hero-note strong { display: block; margin-bottom: 4px; font-size: 1.25rem; }
+    .hero-art {
+      aspect-ratio: 1 / 1.1; padding: 18px; background: var(--ink);
+      transform: rotate(4deg); box-shadow: 20px 20px 0 var(--orange);
+    }
+    .hero-art-inner {
+      height: 100%; display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; overflow: hidden; padding: 28px;
+      border: 1px solid rgba(255,255,255,.35); color: white;
+    }
+    .hero-art-inner:before, .hero-art-inner:after { content: ""; position: absolute; border-radius: 50%; }
+    .hero-art-inner:before { width: 220px; height: 220px; right: -55px; top: -50px; background: #2b4fd8; }
+    .hero-art-inner:after { width: 165px; height: 165px; left: -42px; bottom: -40px; background: #17a2a2; }
+    .hero-mark { position: relative; z-index: 1; font-size: 4.7rem; line-height: .8; font-weight: 900; letter-spacing: -.14em; }
+    .hero-label { position: relative; z-index: 1; font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; }
+
+    section { padding: 100px 0; }
+    .section-head { margin-bottom: 38px; display: flex; align-items: end; justify-content: space-between; gap: 30px; }
+    .section-head h2 { margin: 0; font-size: clamp(2.2rem,4vw,4.5rem); line-height: .95; letter-spacing: -.08em; }
+    .section-head p { max-width: 360px; margin: 0; color: var(--muted); }
+    .about { background: var(--ink); color: #f7f5ed; }
+    .about .eyebrow { color: var(--lime); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; }
+    .about h2 { margin: 0; font-family: var(--serif); font-size: clamp(2.7rem,5vw,5.2rem); font-weight: 400; line-height: .95; letter-spacing: -.06em; }
+    .about p { max-width: 530px; color: #c3cdc5; }
+    .facts { display: grid; grid-template-columns: repeat(2,1fr); gap: 1px; margin-top: 36px; background: #4a5751; }
+    .fact { padding: 22px; background: var(--ink); }
+    .fact b { display: block; color: var(--lime); font-size: 1.7rem; letter-spacing: -.05em; }
+    .fact span { color: #aab8af; font-size: .8rem; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; }
+    .filter {
+      padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px;
+      background: transparent; color: var(--muted); font: inherit; font-size: .85rem; cursor: pointer;
+    }
+    .filter.active, .filter:hover { border-color: var(--ink); background: var(--ink); color: white; }
+    .projects { display: grid; grid-template-columns: repeat(12,1fr); gap: 20px; }
+    .project {
+      grid-column: span 6; display: flex; flex-direction: column; overflow: hidden;
+      border: 1px solid var(--line); background: var(--card);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .project:hover { transform: translateY(-5px); box-shadow: 0 18px 32px rgba(23,33,31,.1); }
+    .project.hidden { display: none; }
+    .project-media { height: 310px; position: relative; overflow: hidden; background: #e9eee7; }
+    .project-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .project:hover .project-media img { transform: scale(1.04); }
+    .project:first-child .project-media img { object-position: top; }
+    .tag {
+      position: absolute; top: 18px; left: 18px; padding: 6px 10px;
+      background: var(--lime); color: var(--ink); font-size: .7rem; font-weight: 800;
+      letter-spacing: .1em; text-transform: uppercase;
+    }
+    .project-body { flex: 1; display: flex; flex-direction: column; padding: 24px 25px 27px; }
+    .project-number { color: var(--orange); font-size: .75rem; font-weight: 800; letter-spacing: .14em; }
+    .project h3 { margin: 9px 0 12px; font-size: 1.55rem; line-height: 1; letter-spacing: -.05em; }
+    .project p { margin: 0 0 22px; color: var(--muted); font-size: .92rem; }
+    .project-actions { margin-top: auto; display: flex; align-items: center; gap: 14px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; padding: 11px 15px;
+      border: 0; background: var(--ink); color: white; font: inherit; font-size: .82rem; cursor: pointer;
+    }
+    .button:hover { background: var(--orange); }
+    .download { color: var(--muted); font-size: .8rem; }
+
+    .explanations { margin-top: 85px; padding-top: 48px; border-top: 1px solid var(--line); }
+    .explanations h3 { margin: 0 0 28px; font-size: 1.8rem; letter-spacing: -.06em; }
+    .explanation-list { display: grid; gap: 18px; }
+    .explanation { display: grid; grid-template-columns: 220px 1fr; align-items: center; gap: 28px; padding: 16px; border: 1px solid var(--line); background: var(--card); }
+    .explanation img { width: 100%; height: 145px; object-fit: cover; }
+    .explanation-number { color: var(--orange); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .explanation h4 { margin: 6px 0 8px; font-size: 1.3rem; letter-spacing: -.04em; }
+    .explanation p { max-width: 700px; margin: 0; color: var(--muted); font-size: .9rem; }
+
+    .process { background: #e4eadf; }
+    .process-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    .step { padding-top: 20px; border-top: 2px solid var(--ink); }
+    .step b { color: var(--orange); font-size: .8rem; letter-spacing: .1em; }
+    .step h3 { margin: 18px 0 8px; font-size: 1.35rem; letter-spacing: -.04em; }
+    .step p { color: var(--muted); font-size: .92rem; }
+    footer { padding: 45px 0; background: var(--orange); }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; }
+    footer strong { font-size: 1.4rem; letter-spacing: -.06em; }
+    footer span { font-size: .8rem; }
+
+    dialog { width: min(920px,calc(100% - 30px)); padding: 0; border: 0; background: var(--ink); color: white; box-shadow: 0 25px 80px rgba(0,0,0,.4); }
+    dialog::backdrop { background: rgba(23,33,31,.78); backdrop-filter: blur(5px); }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; }
+    .close { border: 0; background: transparent; color: white; font-size: 1.7rem; cursor: pointer; }
+    .modal-content { min-height: 360px; display: grid; place-items: center; background: #f0f0eb; }
+    .modal-content img { max-height: 78vh; width: auto; }
+    .modal-content iframe { width: 100%; height: 75vh; border: 0; }
+
+    @media (max-width:760px) {
+      .wrap { width: min(100% - 28px,600px); }
+      nav { display: none; }
+      .hero { min-height: auto; padding: 70px 0 90px; }
+      .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 50px; }
+      .hero-art { max-width: 380px; margin: 0 auto; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 20px; }
+      .project { grid-column: span 12; }
+      .project-media { height: 280px; }
+      .explanation { grid-template-columns: 1fr; gap: 18px; }
+      .explanation img { height: 210px; }
+      .process-grid { grid-template-columns: 1fr; gap: 34px; }
+      .footer-row { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#inicio">Lucas<span>.</span>Bennertz</a>
+      <nav aria-label="Navegação principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#processo">Processo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Portfólio acadêmico · Design gráfico</p>
+          <h1>Ideias que<br><em>ganham forma.</em></h1>
+          <p class="intro">Uma seleção de estudos, identidades visuais e peças gráficas desenvolvidas ao longo do semestre — entre pesquisa, conceito e composição.</p>
+          <div class="hero-note">
+            <strong>Lucas Gabriel Caglioni Bennertz</strong>
+            Design Gráfico · 2026
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Composição gráfica de abertura">
+          <div class="hero-art-inner">
+            <div class="hero-mark">LB</div>
+            <div class="hero-label">Forma · função · percepção</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="sobre">
+      <div class="wrap about-grid">
+        <div>
+          <p class="eyebrow">01 / Sobre o portfólio</p>
+          <h2>Pesquisar.<br>Organizar.<br>Comunicar.</h2>
+        </div>
+        <div>
+          <p>Este portfólio reúne atividades que exploram diferentes fundamentos do design: a construção de uma identidade, o planejamento visual, a teoria da cor, a história do design e a psicologia da percepção.</p>
+          <p>Em cada projeto, a intenção é transformar referências e decisões visuais em uma comunicação clara, funcional e com personalidade.</p>
+          <div class="facts">
+            <div class="fact"><b>05</b><span>projetos acadêmicos</span></div>
+            <div class="fact"><b>01</b><span>peça visual final</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projetos">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">02 / Projetos selecionados</p>
+            <h2>Trabalhos do<br>semestre</h2>
+          </div>
+          <p>Use os filtros para navegar pelas áreas e abra cada peça para ver o material completo.</p>
+        </div>
+        <div class="filters" aria-label="Filtrar projetos">
+          <button class="filter active" data-filter="all">Todos</button>
+          <button class="filter" data-filter="identidade">Identidade</button>
+          <button class="filter" data-filter="fundamentos">Fundamentos</button>
+          <button class="filter" data-filter="historia">História</button>
+          <button class="filter" data-filter="editorial">Editorial</button>
+        </div>
+
+        <div class="projects">
+          <article class="project" data-category="identidade">
+            <div class="project-media"><img src="flyer_if_maker.jpeg" alt="Folheto vermelho do Laboratório IFMaker"></div>
+            <div class="project-body">
+              <span class="project-number">Projeto 01 · Comunicação</span>
+              <h3>Folheto vermelho do IFMaker</h3>
+              <p>Peça de divulgação para apresentar o laboratório, destacar sua proposta e convidar o público a conhecer o espaço de criação.</p>
+              <div class="project-actions"><button class="button open-image" data-title="Folheto vermelho do IFMaker" data-src="flyer_if_maker.jpeg">Ver peça</button><a class="download" href="flyer_if_maker.jpeg" download>Baixar</a></div>
+            </div>
+          </article>
+          <article class="project" data-category="identidade">
+            <div class="project-media"><img src="preview_aura.png" alt="Capa do projeto Aura Arquitetura e Design"><span class="tag">Identidade visual</span></div>
+            <div class="project-body">
+              <span class="project-number">Projeto 02 · Marca</span>
+              <h3>Aura Arquitetura &amp; Design</h3>
+              <p>Painel semântico e construção da identidade visual de um escritório residencial de alto padrão.</p>
+              <div class="project-actions"><button class="button open-image" data-title="Aura Arquitetura & Design" data-src="preview_aura.png">Ver imagem</button><a class="download" href="AD2_%20Atividade%20de%20Aprendizagem_%20Painel%20Sem%C3%A2ntico.pdf" download>PDF</a></div>
+            </div>
+          </article>
+          <article class="project" data-category="fundamentos">
+            <div class="project-media"><img src="preview_panton.png" alt="Análise cromática da Panton Chair"><span class="tag">Teoria da cor</span></div>
+            <div class="project-body">
+              <span class="project-number">Projeto 03 · Análise cromática</span>
+              <h3>Panton Chair — cor e contraste</h3>
+              <p>Estudo dos pares complementares e da relação entre cores quentes e frias em um objeto de design marcante.</p>
+              <div class="project-actions"><button class="button open-image" data-title="Análise cromática — Panton Chair" data-src="preview_panton.png">Ver imagem</button><a class="download" href="analise_teoria_cores_panton.pdf" download>PDF</a></div>
+            </div>
+          </article>
+          <article class="project" data-category="historia">
+            <div class="project-media"><img src="preview_bauhaus.png" alt="Linha do tempo da Escola Bauhaus"><span class="tag">História do design</span></div>
+            <div class="project-body">
+              <span class="project-number">Projeto 04 · Pesquisa visual</span>
+              <h3>Escola Bauhaus</h3>
+              <p>Linha do tempo da escola e síntese de sua contribuição para a arquitetura e o design industrial.</p>
+              <div class="project-actions"><button class="button open-image" data-title="Escola Bauhaus" data-src="preview_bauhaus.png">Ver imagem</button><a class="download" href="Escola%20Bauhaus.pdf" download>PDF</a></div>
+            </div>
+          </article>
+          <article class="project" data-category="fundamentos editorial">
+            <div class="project-media"><img src="preview_gestalt.png" alt="Folheto sobre percepção visual e Gestalt"><span class="tag">Percepção visual</span></div>
+            <div class="project-body">
+              <span class="project-number">Projeto 05 · Gestalt</span>
+              <h3>O todo é maior que as partes</h3>
+              <p>Folheto editorial sobre semelhança, proximidade, continuidade, fechamento e figura-fundo.</p>
+              <div class="project-actions"><button class="button open-image" data-title="Percepção visual — Gestalt" data-src="preview_gestalt.png">Ver imagem</button><a class="download" href="Folheto_Gestalt.pdf" download>PDF</a></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="explanations">
+          <h3>Entenda cada projeto</h3>
+          <div class="explanation-list">
+            <article class="explanation">
+              <img src="flyer_if_maker.jpeg" alt="Folheto vermelho do IFMaker">
+              <div><span class="explanation-number">Projeto 01 · Comunicação</span><h4>Folheto vermelho do IFMaker</h4><p>A peça cria uma divulgação direta para o novo laboratório. O vermelho gera energia e destaque, a fotografia aproxima o público do espaço e a hierarquia conduz da identificação à chamada para ação.</p></div>
+            </article>
+            <article class="explanation">
+              <img src="preview_aura.png" alt="Projeto Aura">
+              <div><span class="explanation-number">Projeto 02 · Identidade</span><h4>Aura Arquitetura &amp; Design</h4><p>O painel semântico organiza referências de luz natural, texturas orgânicas e minimalismo acolhedor. A identidade comunica sofisticação e tranquilidade para um escritório voltado ao conceito de refúgio urbano.</p></div>
+            </article>
+            <article class="explanation">
+              <img src="preview_panton.png" alt="Análise cromática">
+              <div><span class="explanation-number">Projeto 03 · Teoria da cor</span><h4>Panton Chair — cor e contraste</h4><p>A análise relaciona laranja e azul, vermelho e turquesa, criando contraste e dinamismo. A forma marcante da cadeira apoia a leitura cromática do produto.</p></div>
+            </article>
+            <article class="explanation">
+              <img src="preview_bauhaus.png" alt="Escola Bauhaus">
+              <div><span class="explanation-number">Projeto 04 · História</span><h4>Escola Bauhaus</h4><p>A linha do tempo sintetiza as fases da escola de Weimar a Berlim e mostra sua passagem da oficina manual para a arquitetura e o design voltados à produção industrial.</p></div>
+            </article>
+            <article class="explanation">
+              <img src="preview_gestalt.png" alt="Folheto Gestalt">
+              <div><span class="explanation-number">Projeto 05 · Percepção visual</span><h4>O todo é maior que as partes</h4><p>O folheto explica semelhança, proximidade, continuidade, fechamento e figura-fundo por meio de exemplos visuais simples e de uma organização editorial clara.</p></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="processo">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">03 / Método</p><h2>Do conceito<br>à entrega</h2></div>
+          <p>Pesquisa, escolhas visuais e refinamento transformam uma ideia em uma peça compreensível.</p>
+        </div>
+        <div class="process-grid">
+          <div class="step"><b>01 — PESQUISA</b><h3>Observar antes de criar</h3><p>Levantamento de referências, contexto e repertório.</p></div>
+          <div class="step"><b>02 — CONCEITO</b><h3>Dar direção à ideia</h3><p>Organização de intenções, público e mensagem.</p></div>
+          <div class="step"><b>03 — COMPOSIÇÃO</b><h3>Fazer a forma comunicar</h3><p>Aplicação de cor, tipografia, imagem e hierarquia.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row"><strong>Lucas Bennertz<span>.</span></strong><span>Portfólio de Design Gráfico · 2026</span></div>
+  </footer>
+
+  <dialog id="viewer">
+    <div class="modal-head"><strong id="viewer-title">Visualização</strong><button class="close" aria-label="Fechar">&times;</button></div>
+    <div class="modal-content" id="viewer-content"></div>
+  </dialog>
+  <script>
+    const viewer = document.querySelector('#viewer');
+    const title = document.querySelector('#viewer-title');
+    const content = document.querySelector('#viewer-content');
+    document.querySelectorAll('.open-image').forEach(button => {
+      button.addEventListener('click', () => {
+        title.textContent = button.dataset.title;
+        content.innerHTML = `<img src="${button.dataset.src}" alt="${button.dataset.title}">`;
+        viewer.showModal();
+      });
+    });
+    document.querySelector('.close').addEventListener('click', () => viewer.close());
+    viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+    document.querySelectorAll('.filter').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelector('.filter.active').classList.remove('active');
+        button.classList.add('active');
+        const filter = button.dataset.filter;
+        document.querySelectorAll('.project').forEach(project => {
+          project.classList.toggle('hidden', filter !== 'all' && !project.dataset.category.includes(filter));
+        });
+      });
+    });
+  </script>
+</body>
+</html>
